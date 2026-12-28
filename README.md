@@ -49,3 +49,12 @@ npm.cmd run dev
 ```
 
 Open **http://localhost:3000** in Chrome/Edge.
+
+## Deploying Frontend to Vercel
+
+Because this repository keeps `frontend/` (Next.js) and `backend/` (Python FastAPI AI Engine) separate:
+
+1. In your Vercel Project **Settings → Build and Deployment → Root Directory**, set **Root Directory** to `frontend`.
+2. Keep **Framework Preset** as **Next.js**.
+3. (Optional) To connect AI photo processing from Vercel, deploy `backend/` on a Python host (e.g., Render/Railway/Fly.io) and set `PYTHON_AI_URL` in Vercel **Environment Variables** to your backend URL.
+4. Click **Redeploy**.

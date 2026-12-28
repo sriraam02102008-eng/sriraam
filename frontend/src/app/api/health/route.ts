@@ -7,7 +7,7 @@ export async function GET() {
   let dbError: string | undefined;
 
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    await prisma.studioSettings.findFirst({ select: { id: true } });
     dbOnline = true;
   } catch (err) {
     dbError = err instanceof Error ? err.message : "Database connection failed";
