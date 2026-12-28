@@ -50,11 +50,13 @@ npm.cmd run dev
 
 Open **http://localhost:3000** in Chrome/Edge.
 
-## Deploying Frontend to Vercel
+## Deploying Frontend to Vercel (with Neon PostgreSQL)
 
-Because this repository keeps `frontend/` (Next.js) and `backend/` (Python FastAPI AI Engine) separate:
+Because this repository keeps `frontend/` (Next.js) and `backend/` (Python FastAPI AI Engine) separate, and Vercel serverless requires PostgreSQL instead of SQLite:
 
-1. In your Vercel Project **Settings → Build and Deployment → Root Directory**, set **Root Directory** to `frontend`.
-2. Keep **Framework Preset** as **Next.js**.
-3. (Optional) To connect AI photo processing from Vercel, deploy `backend/` on a Python host (e.g., Render/Railway/Fly.io) and set `PYTHON_AI_URL` in Vercel **Environment Variables** to your backend URL.
-4. Click **Redeploy**.
+1. Create a free **Neon PostgreSQL** database (either directly via **Vercel Dashboard → Storage → Create Database → Neon**, or at https://neon.tech) and copy its pooled connection string (`DATABASE_URL`).
+2. In your Vercel Project **Settings → Build and Deployment → Root Directory**, set **Root Directory** to `frontend` and **Framework Preset** to **Next.js**.
+3. In Vercel Project **Settings → Environment Variables**, add:
+   - `DATABASE_URL` = `postgresql://USER:PASSWORD@HOST/neondb?sslmode=require` (your Neon PostgreSQL connection string)
+   - *(Optional)* `PYTHON_AI_URL` = URL of your hosted FastAPI `backend/` if running AI processing in the cloud.
+4. Click **Redeploy** — the build automatically generates the PostgreSQL Prisma client and runs `prisma db push` against your Neon database.

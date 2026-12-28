@@ -360,8 +360,14 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
                   <div className="space-y-2 text-xs">
                     <div className="rounded-xl border p-3" style={{ borderColor: "var(--border-subtle)" }}>
                       <div className="font-semibold">
-                        Database: {dbOnline ? "Connected (SQLite)" : "Error"}
+                        Database:{" "}
+                        {dbOnline
+                          ? `Connected (${health?.database?.provider === "postgresql" ? "Neon PostgreSQL" : "SQLite"})`
+                          : "Disconnected"}
                       </div>
+                      {!dbOnline && health?.database?.error && (
+                        <p className="mt-1 text-red-400">{health.database.error}</p>
+                      )}
                     </div>
                     <div className="rounded-xl border p-3" style={{ borderColor: "var(--border-subtle)" }}>
                       <div className="font-semibold">

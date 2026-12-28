@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { isPostgresDatabase, prisma } from "@/lib/prisma";
 import { checkPythonHealth } from "@/lib/python-client";
 
 export async function GET() {
   let dbOnline = false;
   let dbError: string | undefined;
+  const provider = isPostgresDatabase() ? "postgresql" : "sqlite";
 
   try {
     await prisma.studioSettings.findFirst({ select: { id: true } });
@@ -17,7 +18,7 @@ export async function GET() {
 
   return NextResponse.json({
     ok: dbOnline && ai.online,
-    database: { online: dbOnline, error: dbError },
+    database: { online: dbOnline, provider, error: dbError },
     aiEngine: ai,
   });
 }
